@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Authentication System</title>
+
+    <style>
+
+        /* Universal Selector */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #74ebd5, #9face6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Main Container */
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Headings */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #5b5bd6;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: gray;
+        }
+
+        h2 {
+            color: #5b5bd6;
+            margin-bottom: 20px;
+        }
+
+        /* Form Elements */
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #5b5bd6;
+            box-shadow: 0 0 5px rgba(91, 91, 214, 0.3);
+        }
+
+        /* Buttons */
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #5b5bd6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3939a5;
+        }
+
+        /* Links */
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        a {
+            color: #5b5bd6;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Messages */
+
+        #registerMessage,
+        #loginMessage {
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        /* Page Display */
+
+        .page {
+            display: none;
+        }
+
+        .active {
+            display: block;
+        }
+
+        /* Home Page */
+
+        .home-container {
+            text-align: center;
+            max-width: 550px;
+        }
+
+        .welcome-text {
+            color: #5b5bd6;
+            font-size: 20px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .profile {
+            background: #f4f4ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .profile p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 600px) {
+
+            .container {
+                padding: 22px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- REGISTRATION PAGE -->
+
+    <div class="container page active" id="registerPage">
+
+        <div class="header">
+
+            <h1>Student Registration</h1>
+
+            <p>Create Your Account</p>
+
+        </div>
+
+
+        <form id="registerForm">
+
+            <div class="form-group">
+
+                <label>Full Name</label>
+
+                <input type="text" id="regName"
+                    placeholder="Enter your full name">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input type="email" id="regEmail"
+                    placeholder="Enter your email">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input type="password" id="regPassword"
+                    placeholder="Create password">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Confirm Password</label>
+
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm password">
+
+            </div>
+
+
+            <p id="registerMessage"></p>
+
+
+            <button type="submit">Register</button>
+
+
+            <p class="bottom-text">
+
+                Already have an account?
+
+                <a onclick="showPage('loginPage')">Login Here</a>
+
+            </p>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- LOGIN PAGE -->
+
+    <div class="container page" id="loginPage">
+
+        <div class="header">
+
+            <h1>Student Login</h1>
+
+            <p>Welcome Back! Login to Continue</p>
+
+        </div>
+
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label>Email Address</label>
+
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password">
+
+            </div>
+
+
+            <p id="loginMessage"></p>
+
+
+            <button type="submit">Login</button>
+
+
+            <p class="bottom-text">
+
+                Don't have an account?
+
+                <a onclick="showPage('registerPage')">Register Here</a>
+
+            </p>
+
+        </form>
+
+    </div>
+
+
+
+    <!-- HOME PAGE -->
+
+    <div class="container home-container page" id="homePage">
+
+        <h1>Welcome to Student Portal!</h1>
+
+
+        <p class="welcome-text" id="welcomeMessage"></p>
+
+
+        <div class="profile">
+
+            <h2>Student Details</h2>
+
+            <p>
+
+                <strong>Name:</strong>
+
+                <span id="displayName"></span>
+
+            </p>
+
+
+            <p>
+
+                <strong>Email:</strong>
+
+                <span id="displayEmail"></span>
+
+            </p>
+
+        </div>
+
+
+        <button class="logout-btn" onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+
+        // FUNCTION TO SWITCH BETWEEN PAGES
+
+        function showPage(pageId) {
+
+            document.querySelectorAll(".page").forEach(function(page) {
+
+                page.classList.remove("active");
+
+            });
+
+
+            document.getElementById(pageId).classList.add("active");
+
+        }
+
+
+
+        // REGISTRATION FUNCTION
+
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            // Getting Values
+
+            let name = document.getElementById("regName").value.trim();
+
+            let email = document.getElementById("regEmail").value.trim().toLowerCase();
+
+            let password = document.getElementById("regPassword").value;
+
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+
+            let message = document.getElementById("registerMessage");
+
+
+            // Empty Validation
+
+            if (name === "" || email === "" ||
+                password === "" || confirmPassword === "") {
+
+                showMessage(message, "Please fill all the fields!", "red");
+
+                console.log("Registration Failed: Empty Fields");
+
+                return;
+
+            }
+
+
+            // Name Validation
+
+            if (!/^[a-zA-Z ]+$/.test(name)) {
+
+                showMessage(message, "Enter a valid name!", "red");
+
+                return;
+
+            }
+
+
+            // Email Validation
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+                showMessage(message, "Enter a valid email!", "red");
+
+                return;
+
+            }
+
+
+            // Password Length
+
+            if (password.length < 8) {
+
+                showMessage(message, "Password must contain at least 8 characters!", "red");
+
+                return;
+
+            }
+
+
+            // Password Matching
+
+            if (password !== confirmPassword) {
+
+                showMessage(message, "Passwords do not match!", "red");
+
+                console.log("Registration Failed: Password Mismatch");
+
+                return;
+
+            }
+
+
+            // Retrieve Existing Users
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+
+            // Check Existing Email
+
+            let existingUser = users.find(function(user) {
+
+                return user.email === email;
+
+            });
+
+
+            if (existingUser) {
+
+                showMessage(message, "Email already registered!", "red");
+
+                console.log("Registration Failed: Duplicate Email");
+
+                return;
+
+            }
+
+
+            // Create User Object
+
+            let newUser = {
+
+                name: name,
+
+                email: email,
+
+                password: password
+
+            };
+
+
+            // Add User to Array
+
+            users.push(newUser);
+
+
+            // Store in Local Storage
+
+            localStorage.setItem("users", JSON.stringify(users));
+
+
+            // Success Message
+
+            showMessage(message, "Registration Successful!", "green");
+
+
+            console.log("Registration Successful");
+
+            console.log("Registered User:", {
+
+                name: name,
+
+                email: email
+
+            });
+
+
+            // Redirect to Login Page
+
+            setTimeout(function() {
+
+                document.getElementById("registerForm").reset();
+
+                message.textContent = "";
+
+                showPage("loginPage");
+
+            }, 1200);
+
+        });
+
+
+
+        // LOGIN FUNCTION
+
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+
+            // Getting Login Values
+
+            let email = document.getElementById("loginEmail").value.trim().toLowerCase();
+
+            let password = document.getElementById("loginPassword").value;
+
+
+            let message = document.getElementById("loginMessage");
+
+
+            // Empty Validation
+
+            if (email === "" || password === "") {
+
+                showMessage(message, "Please enter email and password!", "red");
+
+                console.log("Login Failed: Empty Fields");
+
+                return;
+
+            }
+
+
+            // Retrieve User Details
+
+            let users = JSON.parse(localStorage.getItem("users")) || [];
+
+
+            // Find Matching User
+
+            let validUser = users.find(function(user) {
+
+                return user.email === email && user.password === password;
+
+            });
+
+
+            // Check Login
+
+            if (validUser) {
+
+
+                // Create Login Session
+
+                let loggedInUser = {
+
+                    name: validUser.name,
+
+                    email: validUser.email
+
+                };
+
+
+                // Store Login Session
+
+                localStorage.setItem("loggedInUser", JSON.stringify(loggedInUser));
+
+
+                showMessage(message, "Login Successful!", "green");
+
+
+                console.log("Login Successful");
+
+                console.log("Logged-in User Details:", loggedInUser);
+
+
+                // Redirect to Home Page
+
+                setTimeout(function() {
+
+                    document.getElementById("loginForm").reset();
+
+                    message.textContent = "";
+
+                    openHomePage();
+
+                }, 1000);
+
+
+            } else {
+
+
+                // Invalid Credentials
+
+                showMessage(message, "Invalid Email or Password!", "red");
+
+                console.log("Login Failed: Invalid Credentials");
+
+            }
+
+        });
+
+
+
+        // HOME PAGE FUNCTION
+
+        function openHomePage() {
+
+
+            // Get Login Session
+
+            let loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+
+            // Check Authentication
+
+            if (!loggedInUser) {
+
+                console.log("Access Denied: User Not Logged In");
+
+                showPage("loginPage");
+
+                alert("Please Login First!");
+
+                return;
+
+            }
+
+
+            // Display User Name
+
+            document.getElementById("welcomeMessage").textContent =
+
+                "Hello, " + loggedInUser.name + "! Welcome to your dashboard.";
+
+
+            // Display User Details
+
+            document.getElementById("displayName").textContent = loggedInUser.name;
+
+            document.getElementById("displayEmail").textContent = loggedInUser.email;
+
+
+            // Console Output
+
+            console.log("Home Page Access Granted");
+
+            console.log("Logged-in User:", loggedInUser);
+
+
+            showPage("homePage");
+
+        }
+
+
+
+        // LOGOUT FUNCTION
+
+        function logout() {
+
+
+            // Remove Login Session
+
+            localStorage.removeItem("loggedInUser");
+
+
+            console.log("User Logged Out Successfully");
+
+
+            // Redirect to Login
+
+            document.getElementById("loginForm").reset();
+
+            showPage("loginPage");
+
+        }
+
+
+
+        // MESSAGE FUNCTION
+
+        function showMessage(element, text, color) {
+
+            element.textContent = text;
+
+            element.style.color = color;
+
+        }
+
+
+
+        // INITIAL PAGE CHECK
+
+        window.addEventListener("load", function() {
+
+            let loggedInUser = localStorage.getItem("loggedInUser");
+
+
+            if (loggedInUser) {
+
+                openHomePage();
+
+            } else {
+
+                showPage("registerPage");
+
+            }
+
+        });
+
+
+        // PREVENT ACCESS THROUGH BROWSER BACK/FORWARD NAVIGATION
+
+        window.addEventListener("pageshow", function() {
+
+            let loggedInUser = localStorage.getItem("loggedInUser");
+
+            if (!loggedInUser && document.getElementById("homePage").classList.contains("active")) {
+
+                showPage("loginPage");
+
+            }
+
+        });
+
+
+    </script>
+
+</body>
+
+</html>
