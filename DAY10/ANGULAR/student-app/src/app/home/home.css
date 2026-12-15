@@ -1,0 +1,86 @@
+.home {
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    padding: 90px 20px;
+    text-align: center;
+}
+
+.welcome h1 {
+    font-size: 42px;
+    color: #172554;
+}
+
+.welcome h2 {
+    font-size: 27px;
+    color: #0284c7;
+}
+
+.welcome p {
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #475569;
+}
+
+button {
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 14px 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0369a1;
+}
+
+.about {
+    padding: 60px 30px;
+    text-align: center;
+    background-color: white;
+}
+
+.about h1 {
+    color: #172554;
+    font-size: 32px;
+}
+
+.about > p {
+    max-width: 750px;
+    margin: 20px auto;
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: #f1f5f9;
+    padding: 30px;
+    width: 260px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card h2 {
+    color: #0284c7;
+}
+
+.card p {
+    color: #475569;
+    line-height: 1.6;
+}
