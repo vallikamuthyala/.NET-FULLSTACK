@@ -1,0 +1,137 @@
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="text-success">
+
+            Welcome {{ user?.name }}!
+
+        </h2>
+
+        <p>
+            Welcome to your Employee Dashboard.
+        </p>
+
+    </div>
+
+
+    <!-- Employee Profile -->
+
+    <div class="card shadow p-4 mt-4">
+
+        <h3>Employee Profile</h3>
+
+        <hr>
+
+        <p>
+            <strong>Name:</strong>
+            {{ user?.name }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ user?.email }}
+        </p>
+
+        <p>
+            <strong>Role:</strong>
+            {{ user?.role }}
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            Information Technology
+        </p>
+
+        <p>
+            <strong>Designation:</strong>
+            Software Developer
+        </p>
+
+    </div>
+
+
+    <!-- Assigned Tasks -->
+
+    <div class="card shadow p-4 mt-4">
+
+        <h3>My Assigned Tasks</h3>
+
+        <hr>
+
+        <table class="table table-bordered">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Task ID</th>
+
+                    <th>Task Name</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                <tr *ngFor="let task of tasks">
+
+                    <td>{{ task.id }}</td>
+
+                    <td>{{ task.title }}</td>
+
+                    <td>
+
+                        <!-- ngSwitch -->
+
+                        <span [ngSwitch]="task.status">
+
+                            <span
+                                *ngSwitchCase="'Pending'"
+                                class="badge bg-danger">
+
+                                Pending
+
+                            </span>
+
+                            <span
+                                *ngSwitchCase="'In Progress'"
+                                class="badge bg-warning text-dark">
+
+                                In Progress
+
+                            </span>
+
+                            <span
+                                *ngSwitchCase="'Completed'"
+                                class="badge bg-success">
+
+                                Completed
+
+                            </span>
+
+                            <span
+                                *ngSwitchDefault
+                                class="badge bg-secondary">
+
+                                Unknown
+
+                            </span>
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
