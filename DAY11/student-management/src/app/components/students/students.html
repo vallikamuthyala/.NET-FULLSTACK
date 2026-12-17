@@ -1,0 +1,70 @@
+<section class="students-container">
+
+  <h1>Our Students</h1>
+
+  <p class="subtitle">
+    Explore student profiles from different departments.
+  </p>
+
+  <!-- Department Filters -->
+
+  <div class="filters">
+
+    <a
+      routerLink="/students"
+      [class.selected]="selectedDepartment === 'ALL'"
+    >
+      All
+    </a>
+
+    <a
+      [routerLink]="['/students']"
+      [queryParams]="{department: 'CSE'}"
+      [class.selected]="selectedDepartment === 'CSE'"
+    >
+      CSE
+    </a>
+
+    <a
+      [routerLink]="['/students']"
+      [queryParams]="{department: 'ECE'}"
+      [class.selected]="selectedDepartment === 'ECE'"
+    >
+      ECE
+    </a>
+
+    <a
+      [routerLink]="['/students']"
+      [queryParams]="{department: 'IT'}"
+      [class.selected]="selectedDepartment === 'IT'"
+    >
+      IT
+    </a>
+
+  </div>
+
+  <h3>
+    Selected Department: {{ selectedDepartment }}
+  </h3>
+
+  <!-- Reusable Student Cards -->
+
+  <div class="student-list">
+
+    @for (student of filteredStudents; track student.id) {
+
+      <app-student-card
+        [student]="student">
+      </app-student-card>
+
+    }
+
+  </div>
+
+  @if (filteredStudents.length === 0) {
+
+    <p>No students found in this department.</p>
+
+  }
+
+</section>

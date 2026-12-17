@@ -1,0 +1,33 @@
+.about-container {
+  padding: 50px;
+  text-align: center;
+}
+
+.about-container h1 {
+  color: #1e293b;
+}
+
+.about-container p {
+  color: #64748b;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.departments {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.department-card {
+  background-color: #eff6ff;
+  padding: 25px;
+  width: 220px;
+  border-radius: 10px;
+}
+
+.department-card h3 {
+  color: #2563eb;
+}
