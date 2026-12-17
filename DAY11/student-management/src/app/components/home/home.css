@@ -1,0 +1,37 @@
+.home-container {
+  min-height: 450px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  background-color: #eff6ff;
+}
+
+.home-content {
+  max-width: 700px;
+  padding: 30px;
+}
+
+.home-content h1 {
+  font-size: 38px;
+  color: #1e293b;
+}
+
+.home-content p {
+  font-size: 18px;
+  color: #64748b;
+  line-height: 1.7;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+
+  border: none;
+  padding: 14px 25px;
+
+  border-radius: 6px;
+  cursor: pointer;
+}
