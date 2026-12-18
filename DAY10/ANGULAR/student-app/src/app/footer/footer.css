@@ -1,0 +1,40 @@
+.footer {
+    background-color: #172554;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer h2 {
+    color: #38bdf8;
+}
+
+.footer p {
+    color: #cbd5e1;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #38bdf8;
+}
+
+.footer hr {
+    border: 0;
+    border-top: 1px solid #475569;
+    margin: 20px 0;
+}
+
+.copyright {
+    font-size: 14px;
+}

@@ -1,0 +1,64 @@
+<div class="table-responsive">
+
+    <table class="table table-bordered table-striped table-hover">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+
+                <th>Name</th>
+
+                <th>Email</th>
+
+                <th>Department</th>
+
+                <th>Designation</th>
+
+                <th>Salary</th>
+
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            <!-- Display Employees using ngFor -->
+
+            <tr *ngFor="let employee of employees">
+
+                <td>{{ employee.id }}</td>
+
+                <td>{{ employee.name }}</td>
+
+                <td>{{ employee.email }}</td>
+
+                <td>{{ employee.department }}</td>
+
+                <td>{{ employee.designation }}</td>
+
+                <td>₹{{ employee.salary }}</td>
+
+                <td>
+
+                    <button class="btn btn-warning btn-sm me-2">
+                        Edit
+                    </button>
+
+                    <button class="btn btn-danger btn-sm">
+                        Delete
+                    </button>
+
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>

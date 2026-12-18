@@ -1,0 +1,55 @@
+.details-container {
+  display: flex;
+  justify-content: center;
+
+  padding: 50px;
+  background-color: #f8fafc;
+}
+
+.details-card {
+  width: 450px;
+
+  padding: 30px;
+
+  text-align: center;
+
+  background-color: white;
+
+  border-radius: 15px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.details-card img {
+  width: 130px;
+  height: 130px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details-card h1 {
+  color: #1e293b;
+}
+
+.details-info {
+  text-align: left;
+  margin-top: 25px;
+}
+
+.details-info p {
+  padding: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.details-card button {
+  background-color: #2563eb;
+  color: white;
+
+  padding: 12px 25px;
+
+  border: none;
+  border-radius: 6px;
+
+  cursor: pointer;
+}

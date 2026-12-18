@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f6fb;
+            margin: 0;
+            color: #202938;
+        }
+
+        header {
+            background-color: #183b70;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 14px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #183b70;
+        }
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 12px;
+        }
+
+        .student-item {
+            background-color: #eef4ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #185abc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #10468f;
+        }
+
+        pre {
+            background-color: #101827;
+            color: #d8e5ff;
+            padding: 20px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Information Management</h1>
+        <p>JavaScript Fundamentals Practical Task</p>
+    </header>
+
+    <main>
+
+        <section class="card">
+            <h2>Student Information</h2>
+            <div id="studentInfo" class="student-grid"></div>
+        </section>
+
+        <section class="card">
+            <h2>JavaScript Demonstrations</h2>
+
+            <button id="runButton">
+                Run JavaScript Demonstrations
+            </button>
+
+            <h3>Program Output</h3>
+
+            <pre id="output"></pre>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Created using HTML, CSS and JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

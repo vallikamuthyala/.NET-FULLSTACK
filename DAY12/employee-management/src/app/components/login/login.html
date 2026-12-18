@@ -1,0 +1,89 @@
+<div class="login-container">
+
+    <div class="card login-card shadow">
+
+        <div class="card-body">
+
+            <h2 class="text-center mb-4">
+                Employee Login
+            </h2>
+
+            <form (ngSubmit)="login()">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        class="form-control"
+                        name="email"
+                        [(ngModel)]="email"
+                        placeholder="Enter Email"
+                        required>
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        class="form-control"
+                        name="password"
+                        [(ngModel)]="password"
+                        placeholder="Enter Password"
+                        required>
+
+                </div>
+
+
+                <!-- Error Message using ngIf -->
+
+                <div
+                    *ngIf="errorMessage"
+                    class="alert alert-danger">
+
+                    {{ errorMessage }}
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary w-100">
+
+                    Login
+
+                </button>
+
+            </form>
+
+
+            <hr>
+
+            <h6>Test Credentials</h6>
+
+            <p class="small">
+                Admin: admin@gmail.com
+                <br>
+                Password: Admin@123
+            </p>
+
+            <p class="small">
+                Employee: employee@gmail.com
+                <br>
+                Password: Employee@123
+            </p>
+
+        </div>
+
+    </div>
+
+</div>

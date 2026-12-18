@@ -1,0 +1,436 @@
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Software Technologies Search\</title>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #141e30, #243b55);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        text-align: center;
+        color: #243b55;
+        margin-bottom: 10px;
+    }
+
+    .description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 25px;
+    }
+
+    .search-box {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    input {
+        flex: 1;
+        padding: 14px;
+        border: 2px solid #243b55;
+        border-radius: 8px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #007bff;
+    }
+
+    button {
+        padding: 14px 20px;
+        border: none;
+        background: #243b55;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+
+    button:hover {
+        background: #007bff;
+    }
+
+    .result-count {
+        margin-bottom: 15px;
+        color: #555;
+        font-weight: bold;
+    }
+
+    .technology-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .technology {
+        background: #f1f5f9;
+        padding: 18px;
+        border-left: 5px solid #007bff;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .technology:hover {
+        transform: translateY(-4px);
+        background: #e0efff;
+    }
+
+    .technology h3 {
+        color: #243b55;
+        margin-bottom: 8px;
+    }
+
+    .technology p {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .no-results {
+        text-align: center;
+        color: red;
+        padding: 25px;
+        font-size: 18px;
+        grid-column: 1 / -1;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 25px;
+        color: #888;
+        font-size: 13px;
+    }
+
+    @media(max-width: 500px) {
+        .search-box {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+
+</style>
+```
+
+\</head>
+
+\<body>
+
+```
+<div class="container">
+
+    <h1>Software Technologies</h1>
+
+    <p class="description">
+        Search your favourite software technologies
+    </p>
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search technologies... (HTML, Java, Python)"
+            oninput="searchTechnology()"
+        >
+
+        <button onclick="clearSearch()">Clear</button>
+
+    </div>
+
+    <div class="result-count" id="resultCount">
+        Showing all technologies
+    </div>
+
+    <div class="technology-list" id="technologyList"></div>
+
+    <div class="footer">
+        Software Technology Search Application
+    </div>
+
+</div>
+
+
+<script>
+
+    // Step 1: Create an array of software technologies
+
+    const technologies = [
+
+        {
+            name: "HTML",
+            category: "Frontend",
+            description: "Used to create the structure of webpages."
+        },
+
+        {
+            name: "CSS",
+            category: "Frontend",
+            description: "Used to style and design webpages."
+        },
+
+        {
+            name: "JavaScript",
+            category: "Programming",
+            description: "Used to make webpages interactive."
+        },
+
+        {
+            name: "React",
+            category: "Frontend",
+            description: "JavaScript library used to build user interfaces."
+        },
+
+        {
+            name: "Angular",
+            category: "Frontend",
+            description: "Framework used to build web applications."
+        },
+
+        {
+            name: "Python",
+            category: "Programming",
+            description: "Popular programming language used in AI and ML."
+        },
+
+        {
+            name: "Java",
+            category: "Programming",
+            description: "Object-oriented programming language."
+        },
+
+        {
+            name: "C",
+            category: "Programming",
+            description: "General-purpose procedural programming language."
+        },
+
+        {
+            name: "C++",
+            category: "Programming",
+            description: "Programming language used in system development."
+        },
+
+        {
+            name: "C#",
+            category: "Programming",
+            description: "Programming language commonly used with .NET."
+        },
+
+        {
+            name: "Node.js",
+            category: "Backend",
+            description: "JavaScript runtime for backend development."
+        },
+
+        {
+            name: "Express.js",
+            category: "Backend",
+            description: "Node.js framework for building web servers."
+        },
+
+        {
+            name: "ASP.NET",
+            category: "Backend",
+            description: "Microsoft framework for web development."
+        },
+
+        {
+            name: "SQL",
+            category: "Database",
+            description: "Language used to manage relational databases."
+        },
+
+        {
+            name: "MongoDB",
+            category: "Database",
+            description: "NoSQL document-oriented database."
+        },
+
+        {
+            name: "MySQL",
+            category: "Database",
+            description: "Popular relational database management system."
+        },
+
+        {
+            name: "Oracle",
+            category: "Database",
+            description: "Relational database management system."
+        },
+
+        {
+            name: "Git",
+            category: "Tools",
+            description: "Version control system used by developers."
+        },
+
+        {
+            name: "GitHub",
+            category: "Tools",
+            description: "Platform for hosting and managing code repositories."
+        },
+
+        {
+            name: "Docker",
+            category: "DevOps",
+            description: "Platform used for containerization."
+        },
+
+        {
+            name: "AWS",
+            category: "Cloud",
+            description: "Amazon cloud computing platform."
+        },
+
+        {
+            name: "Microsoft Azure",
+            category: "Cloud",
+            description: "Microsoft cloud computing platform."
+        },
+
+        {
+            name: "Machine Learning",
+            category: "Artificial Intelligence",
+            description: "Technology that enables systems to learn from data."
+        },
+
+        {
+            name: "Artificial Intelligence",
+            category: "Artificial Intelligence",
+            description: "Technology that enables machines to perform intelligent tasks."
+        },
+
+        {
+            name: "TensorFlow",
+            category: "Artificial Intelligence",
+            description: "Framework used for machine learning and deep learning."
+        },
+
+        {
+            name: "Bootstrap",
+            category: "Frontend",
+            description: "CSS framework for responsive web design."
+        }
+
+    ];
+
+
+    // Step 2: Get HTML elements
+
+    const searchInput = document.getElementById("searchInput");
+
+    const technologyList = document.getElementById("technologyList");
+
+    const resultCount = document.getElementById("resultCount");
+
+
+    // Step 3: Display all technologies
+
+    function displayTechnologies(data) {
+
+        technologyList.innerHTML = "";
+
+        if (data.length === 0) {
+
+            technologyList.innerHTML =
+                `<div class="no-results">No matching technologies found!</div>`;
+
+            resultCount.innerText = "0 results found";
+
+            return;
+        }
+
+        data.forEach(function(technology) {
+
+            const card = document.createElement("div");
+
+            card.className = "technology";
+
+            const heading = document.createElement("h3");
+            heading.textContent = technology.name;
+
+            const category = document.createElement("p");
+            category.textContent = "Category: " + technology.category;
+
+            const description = document.createElement("p");
+            description.textContent = technology.description;
+
+            card.appendChild(heading);
+            card.appendChild(category);
+            card.appendChild(description);
+
+            technologyList.appendChild(card);
+
+        });
+
+        resultCount.innerText =
+            data.length + " technologies found";
+
+    }
+
+
+    // Step 4: Search functionality
+
+    function searchTechnology() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+
+        const filteredTechnologies = technologies.filter(function(technology) {
+
+            return (
+                technology.name.toLowerCase().includes(searchValue) ||
+
+                technology.category.toLowerCase().includes(searchValue) ||
+
+                technology.description.toLowerCase().includes(searchValue)
+            );
+
+        });
+
+        displayTechnologies(filteredTechnologies);
+
+    }
+
+
+    // Step 5: Clear search
+
+    function clearSearch() {
+
+        searchInput.value = "";
+
+        displayTechnologies(technologies);
+
+    }
+
+
+    // Step 6: Display all technologies when page loads
+
+    displayTechnologies(technologies);
+
+</script>
+```
+
+\</body> \</html>
