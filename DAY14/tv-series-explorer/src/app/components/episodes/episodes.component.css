@@ -1,0 +1,19 @@
+.episode-image {
+
+  height: 220px;
+
+  object-fit: cover;
+
+}
+
+.card {
+
+  transition: transform 0.3s;
+
+}
+
+.card:hover {
+
+  transform: translateY(-5px);
+
+}

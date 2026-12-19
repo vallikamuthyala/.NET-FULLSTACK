@@ -1,0 +1,159 @@
+<div class="container mt-5 mb-5">
+
+  @if (loading) {
+
+    <div class="text-center">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p>Loading Show Details...</p>
+
+    </div>
+
+  }
+
+  @if (errorMessage) {
+
+    <div class="alert alert-danger">
+
+      {{ errorMessage }}
+
+    </div>
+
+  }
+
+  @if (show) {
+
+    <div class="card shadow-lg p-4">
+
+      <div class="row g-4">
+
+        <!-- Show Image -->
+
+        <div class="col-md-4">
+
+          <img
+            [src]="show.image?.original || 'https://placehold.co/400x600?text=No+Image'"
+            class="img-fluid rounded"
+            [alt]="show.name">
+
+        </div>
+
+        <!-- Show Information -->
+
+        <div class="col-md-8">
+
+          <h2 class="fw-bold">
+
+            {{ show.name }}
+
+          </h2>
+
+          <hr>
+
+          <h5>Description</h5>
+
+         <p>
+  {{ show.summary | shortDescription:500 }}
+</p>
+
+          <p>
+
+            <strong>Language:</strong>
+
+            {{ show.language || 'Not Available' }}
+
+          </p>
+
+          <p>
+
+            <strong>Genres:</strong>
+
+            {{ show.genres | genreFormat }}
+
+          </p>
+
+          <p>
+
+            <strong>Rating:</strong>
+
+            {{ show.rating.average | ratingStatus }}
+
+          </p>
+
+          <p>
+
+            <strong>Runtime:</strong>
+
+            {{ show.runtime | runtimeFormat }}
+
+          </p>
+
+          <p>
+
+            <strong>Premiered:</strong>
+
+            {{ show.premiered ? (show.premiered | date:'dd-MM-yyyy') : 'Not Available' }}
+
+          </p>
+
+          <p>
+
+            <strong>Status:</strong>
+
+            {{ show.status | showStatus }}
+
+          </p>
+
+          <p>
+
+            <strong>Official Website:</strong>
+
+            @if (show.officialSite) {
+
+              <a
+                [href]="show.officialSite"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Visit Website
+
+              </a>
+
+            } @else {
+
+              Not Available
+
+            }
+
+          </p>
+
+          <div class="d-flex gap-3 flex-wrap mt-4">
+
+            <a
+              class="btn btn-primary"
+              [routerLink]="['/shows', show.id, 'episodes']">
+
+              View Episodes
+
+            </a>
+
+            <a
+              class="btn btn-secondary"
+              routerLink="/shows">
+
+              Back to Shows
+
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
