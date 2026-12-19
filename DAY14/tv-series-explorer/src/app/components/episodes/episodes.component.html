@@ -1,0 +1,163 @@
+<div class="container mt-5 mb-5">
+
+  <h2 class="text-center fw-bold mb-4">
+
+    TV Show Episodes
+
+  </h2>
+
+  <!-- Season Filter -->
+
+  <div class="row mb-4">
+
+    <div class="col-md-4 mx-auto">
+
+      <label class="form-label fw-bold">
+
+        Filter by Season
+
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedSeason"
+        (change)="filterBySeason()">
+
+        <option value="">All Seasons</option>
+
+        @for (season of seasons; track season) {
+
+          <option [value]="season">
+
+            Season {{ season }}
+
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <!-- Loading -->
+
+  @if (loading) {
+
+    <div class="text-center">
+
+      <div class="spinner-border text-primary"></div>
+
+      <p>Loading Episodes...</p>
+
+    </div>
+
+  }
+
+  <!-- Error -->
+
+  @if (errorMessage) {
+
+    <div class="alert alert-danger">
+
+      {{ errorMessage }}
+
+    </div>
+
+  }
+
+  <!-- Episodes -->
+
+  @if (!loading && !errorMessage) {
+
+    <div class="row g-4">
+
+      @for (episode of filteredEpisodes; track episode.id) {
+
+        <div class="col-lg-4 col-md-6">
+
+          <div class="card h-100 shadow-sm">
+
+            <img
+              [src]="episode.image?.medium || 'https://placehold.co/400x250?text=No+Image'"
+              class="card-img-top episode-image"
+              [alt]="episode.name">
+
+            <div class="card-body">
+
+              <h5 class="card-title fw-bold">
+
+                {{ episode.name }}
+
+              </h5>
+
+              <span class="badge bg-primary">
+
+                Season {{ episode.season }}
+
+              </span>
+
+              <span class="badge bg-success ms-2">
+
+                Episode {{ episode.number ?? 'N/A' }}
+
+              </span>
+
+              <p class="mt-3">
+
+                <strong>Runtime:</strong>
+
+                {{ episode.runtime | runtimeFormat }}
+
+              </p>
+
+              <p>
+
+                <strong>Air Date:</strong>
+
+                {{ episode.airdate ? (episode.airdate | date:'dd-MM-yyyy') : 'Not Available' }}
+
+              </p>
+
+              <p>
+
+                {{ episode.summary | shortDescription:150 }}
+
+              </p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+  @if (!loading && filteredEpisodes.length === 0 && !errorMessage) {
+
+    <div class="alert alert-warning text-center">
+
+      No Episodes Found!
+
+    </div>
+
+  }
+
+  <div class="text-center mt-4">
+
+    <a
+      class="btn btn-primary"
+      [routerLink]="['/shows', showId]">
+
+      Back to Show Details
+
+    </a>
+
+  </div>
+
+</div>

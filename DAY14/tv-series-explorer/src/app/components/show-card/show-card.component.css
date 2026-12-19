@@ -1,0 +1,21 @@
+.show-card {
+
+  transition: transform 0.3s;
+
+  overflow: hidden;
+
+}
+
+.show-card:hover {
+
+  transform: translateY(-6px);
+
+}
+
+.show-image {
+
+  height: 280px;
+
+  object-fit: cover;
+
+}
