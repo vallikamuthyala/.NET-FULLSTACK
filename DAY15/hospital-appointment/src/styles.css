@@ -1,0 +1,57 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+
+  background-color: #f4f7fb;
+
+  font-family: Arial, sans-serif;
+
+}
+
+.navbar {
+
+  padding: 15px;
+
+}
+
+.card {
+
+  border: none;
+
+  border-radius: 12px;
+
+}
+
+.btn {
+
+  border-radius: 6px;
+
+}
+
+.form-control,
+.form-select {
+
+  padding: 10px;
+
+}
+
+footer {
+
+  margin-top: 50px;
+
+}
+
+h1, h2, h3 {
+
+  font-weight: 600;
+
+}
+
+@media (max-width: 768px) {
+
+  .container {
+
+    padding: 15px;
+
+  }
+
+}
