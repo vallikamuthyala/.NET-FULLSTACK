@@ -1,0 +1,979 @@
+<div class="container">
+
+  <h2 class="text-center mb-4">
+    Online Job Application Portal
+  </h2>
+
+  <div *ngIf="success" class="alert alert-success">
+    {{ success }}
+
+    <a routerLink="/applications" class="alert-link">
+      View Applications
+    </a>
+  </div>
+
+
+  <div class="mb-3">
+
+    <button
+      type="button"
+      class="btn btn-outline-secondary me-2"
+      (click)="loadSample()">
+
+      Load Sample Data
+
+    </button>
+
+
+    <button
+      type="button"
+      class="btn btn-outline-danger"
+      (click)="resetForm()">
+
+      Reset Form
+
+    </button>
+
+  </div>
+
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+    novalidate>
+
+
+    <!-- PERSONAL INFORMATION -->
+
+    <div
+      formGroupName="personalInformation"
+      class="card mb-4">
+
+      <div class="card-header bg-primary text-white">
+
+        <h5>1. Personal Information</h5>
+
+      </div>
+
+
+      <div class="card-body row g-3">
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Full Name
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="fullName"
+            [class.is-invalid]="showError('personalInformation.fullName')">
+
+          <div class="invalid-feedback">
+            Enter a valid name containing at least 3 characters.
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Email
+          </label>
+
+          <input
+            type="email"
+            class="form-control"
+            formControlName="email"
+            [class.is-invalid]="showError('personalInformation.email')">
+
+          <div class="invalid-feedback">
+            Enter a valid Gmail, Outlook or Yahoo email.
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Phone Number
+          </label>
+
+          <input
+            type="text"
+            maxlength="10"
+            class="form-control"
+            formControlName="phone"
+            [class.is-invalid]="showError('personalInformation.phone')">
+
+          <div class="invalid-feedback">
+            Enter exactly 10 digits.
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Date of Birth
+          </label>
+
+          <input
+            type="date"
+            class="form-control"
+            formControlName="dob"
+            [class.is-invalid]="showError('personalInformation.dob')">
+
+          <div class="invalid-feedback">
+            Applicant must be at least 18 years old.
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label d-block">
+            Gender
+          </label>
+
+          <div class="form-check form-check-inline">
+
+            <input
+              type="radio"
+              class="form-check-input"
+              value="Female"
+              formControlName="gender">
+
+            <label class="form-check-label">
+              Female
+            </label>
+
+          </div>
+
+
+          <div class="form-check form-check-inline">
+
+            <input
+              type="radio"
+              class="form-check-input"
+              value="Male"
+              formControlName="gender">
+
+            <label class="form-check-label">
+              Male
+            </label>
+
+          </div>
+
+
+          <div class="form-check form-check-inline">
+
+            <input
+              type="radio"
+              class="form-check-input"
+              value="Other"
+              formControlName="gender">
+
+            <label class="form-check-label">
+              Other
+            </label>
+
+          </div>
+
+
+          <div
+            *ngIf="showError('personalInformation.gender')"
+            class="text-danger small">
+
+            Gender is required.
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Address
+          </label>
+
+          <textarea
+            class="form-control"
+            formControlName="address">
+          </textarea>
+
+          <div
+            *ngIf="showError('personalInformation.address')"
+            class="text-danger small">
+
+            Minimum 10 characters required.
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            City
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="city">
+
+          <div
+            *ngIf="showError('personalInformation.city')"
+            class="text-danger small">
+
+            City is required.
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            PIN Code
+          </label>
+
+          <input
+            type="text"
+            maxlength="6"
+            class="form-control"
+            formControlName="pinCode">
+
+          <div
+            *ngIf="showError('personalInformation.pinCode')"
+            class="text-danger small">
+
+            Enter exactly 6 digits.
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- EDUCATIONAL INFORMATION -->
+
+    <div
+      formGroupName="educationalInformation"
+      class="card mb-4">
+
+      <div class="card-header bg-primary text-white">
+
+        <h5>2. Educational Information</h5>
+
+      </div>
+
+
+      <div class="card-body row g-3">
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Qualification
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="qualification">
+
+            <option value="">
+              Select Qualification
+            </option>
+
+            <option *ngFor="let q of qualifications">
+              {{ q }}
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Specialization
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="specialization">
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            College Name
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="collegeName">
+
+        </div>
+
+
+        <div class="col-md-3">
+
+          <label class="form-label">
+            Graduation Year
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            formControlName="graduationYear">
+
+          <div
+            *ngIf="showError('educationalInformation.graduationYear')"
+            class="text-danger small">
+
+            Enter a valid graduation year.
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-3">
+
+          <label class="form-label">
+            Percentage
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            formControlName="percentage">
+
+          <div
+            *ngIf="showError('educationalInformation.percentage')"
+            class="text-danger small">
+
+            Percentage must be between 0 and 100.
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- PROFESSIONAL INFORMATION -->
+
+    <div
+      formGroupName="professionalInformation"
+      class="card mb-4">
+
+      <div class="card-header bg-primary text-white">
+
+        <h5>3. Professional Information</h5>
+
+      </div>
+
+
+      <div class="card-body row g-3">
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Job Role
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="jobRole">
+
+            <option value="">
+              Select Job Role
+            </option>
+
+            <option *ngFor="let r of roles">
+              {{ r }}
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Experience Type
+          </label>
+
+          <select
+            class="form-select"
+            formControlName="experienceType">
+
+            <option value="Fresher">
+              Fresher
+            </option>
+
+            <option value="Experienced">
+              Experienced
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <ng-container
+          *ngIf="professional.get('experienceType')?.value === 'Experienced'">
+
+
+          <div class="col-md-4">
+
+            <label class="form-label">
+              Previous Company
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="previousCompany">
+
+            <div
+              *ngIf="showError('professionalInformation.previousCompany')"
+              class="text-danger small">
+
+              Previous company is required.
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4">
+
+            <label class="form-label">
+              Years of Experience
+            </label>
+
+            <input
+              type="number"
+              min="0.1"
+              class="form-control"
+              formControlName="yearsExperience">
+
+            <div
+              *ngIf="showError('professionalInformation.yearsExperience')"
+              class="text-danger small">
+
+              Experience must be greater than zero.
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4">
+
+            <label class="form-label">
+              Notice Period
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="noticePeriod">
+
+            <div
+              *ngIf="showError('professionalInformation.noticePeriod')"
+              class="text-danger small">
+
+              Notice period is required.
+
+            </div>
+
+          </div>
+
+
+        </ng-container>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Expected Salary
+          </label>
+
+          <input
+            type="number"
+            class="form-control"
+            formControlName="expectedSalary">
+
+          <div
+            *ngIf="showError('professionalInformation.expectedSalary')"
+            class="text-danger small">
+
+            Minimum salary is ₹15000.
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Preferred Location
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="preferredLocation">
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- TECHNICAL SKILLS -->
+
+    <div class="card mb-4">
+
+      <div class="card-header bg-primary text-white">
+
+        <h5>4. Technical Skills</h5>
+
+      </div>
+
+
+      <div
+        class="card-body"
+        formArrayName="skills">
+
+
+        <div
+          *ngFor="let skill of skills.controls; let i=index"
+          [formGroupName]="i"
+          class="row g-3 mb-3">
+
+
+          <div class="col-md-6">
+
+            <label class="form-label">
+              Skill Name
+            </label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="name">
+
+            <div
+              *ngIf="skill.get('name')?.invalid &&
+              skill.get('name')?.touched"
+              class="text-danger small">
+
+              Skill name is required.
+
+            </div>
+
+          </div>
+
+
+          <div class="col-md-4">
+
+            <label class="form-label">
+              Proficiency
+            </label>
+
+            <select
+              class="form-select"
+              formControlName="proficiency">
+
+              <option>Beginner</option>
+
+              <option>Intermediate</option>
+
+              <option>Advanced</option>
+
+            </select>
+
+          </div>
+
+
+          <div class="col-md-2 d-flex align-items-end">
+
+            <button
+              type="button"
+              class="btn btn-danger"
+              (click)="removeSkill(i)"
+              [disabled]="skills.length === 1">
+
+              Remove
+
+            </button>
+
+          </div>
+
+
+        </div>
+
+
+        <div
+          *ngIf="skills.errors?.['duplicateSkills']"
+          class="text-danger mb-2">
+
+          Duplicate skill names are not allowed.
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          (click)="addSkill()"
+          [disabled]="skills.length >= 10">
+
+          + Add Skill ({{ skills.length }}/10)
+
+        </button>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- PROJECT DETAILS -->
+
+    <div class="card mb-4">
+
+      <div class="card-header bg-primary text-white">
+
+        <h5>5. Project Details</h5>
+
+      </div>
+
+
+      <div
+        class="card-body"
+        formArrayName="projects">
+
+
+        <div
+          *ngFor="let project of projects.controls; let i=index"
+          [formGroupName]="i"
+          class="border rounded p-3 mb-3">
+
+
+          <div class="row g-3">
+
+
+            <div class="col-md-6">
+
+              <label class="form-label">
+                Project Title
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="title">
+
+            </div>
+
+
+            <div class="col-md-6">
+
+              <label class="form-label">
+                Technologies Used
+              </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="technologies">
+
+            </div>
+
+
+            <div class="col-12">
+
+              <label class="form-label">
+                Project Description
+              </label>
+
+              <textarea
+                class="form-control"
+                formControlName="description">
+              </textarea>
+
+              <small class="text-muted">
+                Minimum 20 characters.
+              </small>
+
+            </div>
+
+
+            <div class="col-md-9">
+
+              <label class="form-label">
+                GitHub Repository URL
+              </label>
+
+              <input
+                type="url"
+                class="form-control"
+                formControlName="githubUrl">
+
+            </div>
+
+
+            <div class="col-md-3 d-flex align-items-end">
+
+              <button
+                type="button"
+                class="btn btn-danger w-100"
+                (click)="removeProject(i)">
+
+                Remove Project
+
+              </button>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="btn btn-outline-primary"
+          (click)="addProject()">
+
+          + Add Project
+
+        </button>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- ACCOUNT INFORMATION -->
+
+    <div
+      formGroupName="accountInformation"
+      class="card mb-4">
+
+
+      <div class="card-header bg-primary text-white">
+
+        <h5>6. Account Information</h5>
+
+      </div>
+
+
+      <div class="card-body row g-3">
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Username
+          </label>
+
+          <input
+            type="text"
+            class="form-control"
+            formControlName="username">
+
+          <div
+            *ngIf="showError('accountInformation.username')"
+            class="text-danger small">
+
+            Username must start with a letter and contain at least 5 characters.
+
+          </div>
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Password
+          </label>
+
+          <input
+            type="password"
+            class="form-control"
+            formControlName="password">
+
+
+          <div
+            *ngIf="account.get('password')?.errors?.['passwordStrength']
+            && (account.get('password')?.touched || account.get('password')?.dirty)"
+            class="text-danger small">
+
+
+            <ng-container
+              *ngIf="account.get('password')?.errors?.['passwordStrength'] as e">
+
+              <div *ngIf="e.minLength">
+                Minimum 6 characters.
+              </div>
+
+              <div *ngIf="e.uppercase">
+                One uppercase letter required.
+              </div>
+
+              <div *ngIf="e.lowercase">
+                One lowercase letter required.
+              </div>
+
+              <div *ngIf="e.number">
+                One number required.
+              </div>
+
+              <div *ngIf="e.special">
+                One special character required.
+              </div>
+
+              <div *ngIf="e.whitespace">
+                Spaces are not allowed.
+              </div>
+
+            </ng-container>
+
+          </div>
+
+
+        </div>
+
+
+        <div class="col-md-6">
+
+          <label class="form-label">
+            Confirm Password
+          </label>
+
+          <input
+            type="password"
+            class="form-control"
+            formControlName="confirmPassword">
+
+
+          <div
+            *ngIf="account.errors?.['passwordMismatch']
+            && account.get('confirmPassword')?.touched"
+            class="text-danger small">
+
+            Password and Confirm Password do not match.
+
+          </div>
+
+
+        </div>
+
+
+        <div class="col-12">
+
+          <div class="form-check">
+
+            <input
+              type="checkbox"
+              class="form-check-input"
+              formControlName="terms">
+
+            <label class="form-check-label">
+
+              I accept the Terms and Conditions.
+
+            </label>
+
+          </div>
+
+
+          <div
+            *ngIf="showError('accountInformation.terms')"
+            class="text-danger small">
+
+            Please accept the terms and conditions.
+
+          </div>
+
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+
+
+    <!-- SUBMIT BUTTON -->
+
+    <div
+      *ngIf="submitted && form.invalid"
+      class="alert alert-warning">
+
+      Please correct all validation errors before submitting.
+
+    </div>
+
+
+    <div class="text-center mb-5">
+
+      <button
+        type="submit"
+        class="btn btn-success btn-lg"
+        [disabled]="form.invalid">
+
+        Submit Application
+
+      </button>
+
+    </div>
+
+
+  </form>
+
+</div>

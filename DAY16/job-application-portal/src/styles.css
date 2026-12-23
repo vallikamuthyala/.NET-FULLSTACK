@@ -1,0 +1,82 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+
+  font-family: Arial, sans-serif;
+
+  background-color: #f5f7fb;
+
+  color: #333;
+
+}
+
+
+.navbar {
+
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+
+.card {
+
+  border: none;
+
+  border-radius: 10px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+
+}
+
+
+.card-header {
+
+  font-weight: bold;
+
+}
+
+
+.form-label {
+
+  font-weight: 600;
+
+}
+
+
+.form-control,
+.form-select {
+
+  border-radius: 6px;
+
+}
+
+
+.btn {
+
+  border-radius: 6px;
+
+}
+
+
+textarea {
+
+  min-height: 100px;
+
+}
+
+
+table {
+
+  background-color: white;
+
+}
+
+
+@media (max-width: 768px) {
+
+  .navbar-nav {
+
+    flex-direction: column;
+
+  }
+
+}
