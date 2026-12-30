@@ -1,0 +1,15 @@
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\bin\Debug\net8.0\HttpResponseHandler.exe
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\bin\Debug\net8.0\HttpResponseHandler.deps.json
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\bin\Debug\net8.0\HttpResponseHandler.runtimeconfig.json
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\bin\Debug\net8.0\HttpResponseHandler.dll
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\bin\Debug\net8.0\HttpResponseHandler.pdb
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.AssemblyInfoInputs.cache
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.AssemblyInfo.cs
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.csproj.CoreCompileInputs.cache
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.sourcelink.json
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.dll
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\refint\HttpResponseHandler.dll
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.pdb
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\HttpResponseHandler.genruntimeconfig.cache
+C:\Users\vallika Devi\OneDrive\Desktop\HCL TASKS\DAY19\DAY19TASK2\HttpResponseHandler\obj\Debug\net8.0\ref\HttpResponseHandler.dll
